@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="솔리테어"><title>클로버 솔리테어</title><body style="background:#124b40;color:#fff3d9;text-align:center;padding-top:28vh;font:16px system-ui"><h1>♣ 솔리테어</h1><p id="statusMsg">카드를 준비하고 있어요…</p><script>
-(async()=>{try{
+window.addEventListener('hashchange',()=>location.reload());window.addEventListener('load',async()=>{try{
 let token=location.hash.slice(1);if(!token)try{token=localStorage.getItem('cloverPass')||''}catch{}
 if(!/^[a-f0-9]{64}$/.test(token))throw Error();
 const key=await crypto.subtle.importKey('raw',Uint8Array.from(token.match(/../g),pair=>parseInt(pair,16)),'AES-GCM',false,['decrypt']);
@@ -7,5 +7,5 @@ const bytes=Uint8Array.from(atob('1pbPMl/+0lH+vaOPAMBrmz/LR2WJr37ICMxLQgzrd4U7/I
 const result=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
 try{localStorage.setItem('cloverPass',token)}catch{}
 document.open();document.write(new TextDecoder().decode(result));document.close()
-}catch{document.getElementById('statusMsg').textContent='선물 받은 링크 전체를 Safari에서 열어 주세요.'}})()
+}catch{document.getElementById('statusMsg').textContent='선물 받은 링크 전체를 Safari에서 열어 주세요.'}})
 </script></body></html>
